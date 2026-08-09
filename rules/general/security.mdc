@@ -1,0 +1,55 @@
+---
+description: Security discipline — threat-model every change, validate every boundary
+globs: "**/*.{ts,tsx,js,jsx,py,go,rs,sh}"
+alwaysApply: true
+---
+
+# Security Core Rules
+
+## Context
+
+Most vulnerabilities are not exotic exploits; they are ordinary code that forgot to distrust its inputs. Security is not a phase — it is a property of every boundary crossing: user input, deserialized data, files, network responses, environment variables, and anything a human or another service can influence.
+
+## Requirements
+
+### Input validation (non-negotiable)
+- **Validate at the trust boundary**: every API route, CLI arg, form field, webhook, and config value is validated against a schema (Zod / Pydantic / struct tags + `encoding/json` strict mode / `serde` + validation). Never trust the type system — TypeScript types are erased at runtime.
+- Validate **shape, then semantics**: type checks first, then range/format/business rules. Reject early with a clear error.
+- **Never interpolate untrusted data into SQL, shell commands, or HTML** without escaping/parameterization. Parameterized queries, `shlex`/arg arrays, and a templating engine with auto-escaping, respectively — no exceptions.
+
+### Secrets & credentials
+- No secrets in code, config files, or env vars committed to git — ever. `.env` is gitignored; secrets live in a vault / secret manager / CI secrets store.
+- Never log secrets, tokens, passwords, or PII. Redact at the logging boundary.
+- Rotate anything exposed accidentally, immediately. Treat a leaked key as compromised, not "probably fine".
+- API keys are scoped to the least privilege that works, and revocable.
+
+### Authentication & authorization
+- **Never roll your own crypto or auth.** Use battle-tested libraries (bcrypt/argon2, JWT with a maintained library, OAuth providers, session middleware). Homegrown hashing/tokens are a defect, not a feature.
+- AuthN (who you are) and AuthZ (what you may do) are separate checks, enforced at the resource boundary — never trust a client-supplied role/ID.
+- Default to **deny**: features are opt-in per user, endpoints check permission before doing work, and missing permission is a 403, not a silent pass.
+- Rate-limit and throttle anything expensive, idempotency-key anything mutating, and lock out (with backoff) repeated auth failures.
+
+### Data handling
+- Encrypt data at rest (DB, backups, artifacts) and in transit (TLS everywhere, HSTS).
+- Minimize what you collect and retain. PII and tokens are classified data: log redaction, access logging, and deletion policies apply.
+- Apply **least privilege to files and processes**: no world-writable configs, no root where a service user will do, no `chmod 777` — ever.
+- Guard against mass-assignment / prototype pollution / unsafe deserialization (`pickle`, `eval`, `__proto__` keys, `Object.assign` on untrusted input).
+
+### Dependency & supply chain
+- Pin dependencies to exact versions (lockfiles committed). `npm audit` / `pip-audit` / `govulncheck` run in CI; known-vulnerable deps block merge.
+- Prefer fewer, maintained, widely-used dependencies over clever abandonware. Review what you add: it runs with your privileges.
+
+### Web-specific
+- CSRF protection on state-changing requests (SameSite cookies + token, or origin checks).
+- CSP, `X-Content-Type-Options`, `X-Frame-Options`, and correct `Referrer-Policy` on every HTML response.
+- File uploads: validate type by content (not extension), scan, store outside the web root, serve with `Content-Disposition` and no user-controlled paths.
+- Redirects and URLs: never reflect user input into `Location:` without validation (open-redirect).
+
+## Anti-Patterns
+
+- `SELECT * FROM t WHERE id = '${userInput}'` — the canonical sin; there is no legitimate string-built SQL.
+- Returning stack traces or internal error details to clients — leaks structure; log server-side, return a generic message.
+- `eval()`, `exec()` on constructed strings, `pickle.loads` on untrusted input, regex DoS patterns (nested quantifiers) on user input.
+- CORS configured as `*` with credentials, or reflecting arbitrary origins.
+- Checking "is admin" by comparing a client-supplied field or a header.
+- Silent security decisions: "it's just internal" is not a threat model. If the surface is reachable, it gets the same rigor.

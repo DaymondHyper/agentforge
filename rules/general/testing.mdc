@@ -1,0 +1,47 @@
+---
+description: Testing discipline — write tests that prove behavior and survive refactors
+globs: "**/*.{ts,tsx,js,jsx,py,go,rs}"
+alwaysApply: true
+---
+
+# Testing Core Rules
+
+## Context
+
+A test suite is a liability unless it is fast, deterministic, and coupled to behavior rather than implementation. Tests that exist only to satisfy coverage are worse than no tests: they burn CI minutes and give false confidence. These rules make tests an asset.
+
+## Requirements
+
+### What to test
+- Test **behavior through public interfaces**: functions, API endpoints, components via user-visible props. Never test private helpers through their internal shape.
+- Every bugfix ships with a **regression test** that fails on the old code and passes on the fix. If you cannot write one, you have not understood the bug.
+- Test **boundary conditions**: empty inputs, max-size inputs, missing fields, duplicate keys, concurrent access, and every branch of a discriminated union / match / switch.
+- Test **failure paths**: what happens when a dependency throws, a network call times out, a disk is full. The error path is where production bugs live.
+
+### How to write them
+- One behavior per test. A failing test should identify the broken behavior from its name alone: `it('rejects orders above the account credit limit')`.
+- Arrange → Act → Assert, visibly separated. No setup logic hidden inside assertions.
+- Use **table-driven / parametrized** tests for input/output matrices instead of copy-pasted cases.
+- Prefer **realistic fixtures** over mocks. Mock only the boundary you do not own (network, clock, filesystem, third-party SDK). Never mock the code under test.
+- Assert on **outcomes, not implementations**: response bodies, return values, persisted state, side-effect calls — not "this function was called with these args" unless the call IS the contract.
+- Keep tests **deterministic**: no sleeps, no wall-clock timing, no ambient network, no shared mutable global state. Use fake timers and injected clocks.
+
+### Structure & speed
+- Tests live next to the code they cover (`__tests__/`, `*.test.ts`, `*_test.go`).
+- A unit test that requires a database, a browser, or a network is not a unit test. Separate `unit` (fast, in-memory) from `integration` (real deps) from `e2e` (full stack). CI runs unit always; integration/e2e on demand or nightly.
+- The full unit suite should run in **seconds**. If it takes minutes, your test isolation is wrong.
+
+### Naming & maintenance
+- Name test files `<module>.test.<ext>`. Name suites after the unit under test, tests after the behavior.
+- Never delete a failing test to make CI green. A failing test is information — fix the code or fix the test's assumptions, then document why.
+- Update tests when the *contract* changes. Update the contract when the *requirement* changes. Distinguish the two explicitly in PR descriptions.
+
+## Anti-Patterns
+
+- Testing implementation details (`mockImplementation` on internals, asserting private state) — couples tests to refactors.
+- `if (condition) { test(...) }` — tests that may or may not run are a trap; always run.
+- Snapshot tests of entire rendered trees / full JSON blobs — every unrelated change breaks them; they encode bugs as truth.
+- Assertions that cannot fail (`expect(true).toBe(true)`, testing a function that returns a constant).
+- Shared mutable test fixtures mutated across tests — order-dependent suites are time bombs.
+- Skipping (`it.skip`, `@pytest.mark.skip`) without a tracked issue ID and a removal date.
+- Coverage thresholds as a goal. Coverage is a *diagnostic*, not a target — 100% coverage of trivial code teaches nothing.

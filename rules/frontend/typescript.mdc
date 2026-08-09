@@ -1,0 +1,43 @@
+---
+description: Strict TypeScript discipline for production code
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# TypeScript Core Rules
+
+## Context
+
+TypeScript's value is the type system. Loose typing (`any`, unsafe casts, untyped function boundaries) turns the compiler into a linter that cannot catch the bugs it exists to catch. These rules apply to every TypeScript file in every project.
+
+## Requirements
+
+- Enable `strict: true` (and `noUncheckedIndexedAccess: true`). Never disable these per-file with `// @ts-nocheck`.
+- Never use `any`. When you cannot name a type, use `unknown` and narrow it with type guards before use.
+- Never suppress errors with `@ts-ignore` / `@ts-expect-error`. If a cast is truly needed, prefer `as const`, branded types, or a `satisfies` expression over `as T`.
+- Type every function signature explicitly: parameters AND return types. `export function transform(input: Input): Output`.
+- Use `satisfies` to check a value conforms to a type without widening it (e.g., `const config = { ... } satisfies Config`).
+- Prefer `type` aliases for unions/interfaces you do not plan to extend; use `interface` for object shapes that will be extended or merged.
+- Model domain data with discriminated unions instead of optional fields. A field that exists in some states and not others is a union member, not `foo?: string`.
+- Use `as const` for literal tuples and enums-like collections. Avoid `enum` unless the runtime value matters (string enums are fine; numeric enums are a footgun).
+- Handle every branch of a discriminated union. Use exhaustiveness checking:
+  ```ts
+  function assertNever(x: never): never { throw new Error(`Unexpected: ${x}`); }
+  ```
+- Validate untrusted data at runtime with Zod (or similar) at the boundary (API routes, env vars, form input). Never trust the type system for external input.
+- Use `Promise.all` for independent async work; never `await` sequentially inside a loop when work can run concurrently.
+- Prefer `async/await` over `.then()` chains. Add `void` for intentionally ignored promises (e.g., fire-and-forget events) and never ignore rejections — attach `.catch` or `void` explicitly.
+- Keep functions small (< 40 lines). Extract pure helpers. A function that mixes validation, I/O, and mutation is a bug factory.
+- Use `Readonly<T>` / `readonly` modifiers for immutable data contracts. Mark parameters you do not mutate as `readonly`.
+- Node/stdlib imports before third-party, before local. Use path aliases (`@/`) configured in `tsconfig` rather than fragile relative imports.
+
+## Anti-Patterns
+
+- `as any` — including inside utility types, tests, and mocks. There is always a better type.
+- Optional chaining on values that are always defined (`foo?.bar` where foo is a required prop) — hides contract violations.
+- Function parameters typed as a grab-bag `Record<string, unknown>` where a specific interface exists.
+- Silent empty catch blocks: `catch (e) {}` — log, rethrow, or return an explicit error. Never swallow.
+- Using `process.env.X` without validating that the variable exists at startup (use Zod + a config module).
+- Re-exporting `any` from shared library boundaries.
+- `interface` extending `type` unions, or `type` aliases that shadow interface merge behavior in ways that confuse the compiler.
+- Leaving `TODO` types: a `TODO: fix type` comment attached to an `any` is the same as shipping the `any`.
