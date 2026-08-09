@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentForge — Teach your AI to code like a senior engineer</title>
+  <meta name="description" content="AgentForge is a curated pack of 24 opinionated, machine-readable rules files that make Cursor, Claude Code, Windsurf, and Copilot follow senior-engineer discipline. One-time $29. Free v1.x updates.">
+  <meta property="og:title" content="AgentForge — Production-grade rules packs for AI coding agents">
+  <meta property="og:description" content="Stop fighting your AI. Teach it to code like a senior engineer. 24 machine-readable rules files for Cursor, Claude Code, Windsurf, and Copilot. $29 one-time.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agentforge.dev/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236a55ff'/%3E%3Cpath d='M10 8l-5 8 5 8M22 8l5 8-5 8M19 8l-6 16' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="AgentForge — home">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+          <path d="M10 8l-5 8 5 8M22 8l5 8-5 8M19 8l-6 16" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8b7cff"/>
+              <stop offset="1" stop-color="#5b46ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">Agent<span class="brand-accent">Forge</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#inside">What's inside</a>
+        <a href="#why">Why it works</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#pricing">Buy for $29</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <p class="hero-badge reveal">
+          <span class="badge-dot"></span>
+          v1.0.0 &middot; 24 rule files &middot; 7 categories
+        </p>
+
+        <h1 class="hero-title reveal">
+          Stop fighting your AI.<br>
+          <span class="grad-text">Teach it to code like a senior engineer.</span>
+        </h1>
+
+        <p class="hero-sub reveal">
+          AgentForge is 24 opinionated, machine-readable rules files that make Cursor,
+          Claude Code, Windsurf, and Copilot follow senior-engineer discipline —
+          strict typing, test-first verification, security at every boundary,
+          surgical fixes. No vague prompts. No arguing. Just rules your agent actually follows.
+        </p>
+
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#pricing">
+            Buy the pack — $29
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#sample">Preview the rules</a>
+        </div>
+
+        <p class="hero-note reveal">One-time payment &middot; Perpetual license &middot; Free updates for v1.x</p>
+
+        <!-- Editor card -->
+        <div class="editor-wrap reveal">
+          <div class="editor">
+            <div class="editor-bar">
+              <span class="traffic-dot traffic-red" aria-hidden="true"></span>
+              <span class="traffic-dot traffic-yellow" aria-hidden="true"></span>
+              <span class="traffic-dot traffic-green" aria-hidden="true"></span>
+              <span class="editor-file">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                rules/general/security.mdc
+              </span>
+              <span class="editor-meta">alwaysApply: true</span>
+            </div>
+            <pre class="editor-code" aria-label="Excerpt from rules/general/security.mdc"><code><span class="ln">14</span><span class="c-heading">### Input validation (non-negotiable)</span>
+<span class="ln">15</span><span class="c-bullet">- <strong>Validate at the trust boundary</strong>: every API route, CLI arg, form field, webhook, and config value is validated against a schema (<code>Zod</code> / <code>Pydantic</code> / struct tags + <code>encoding/json</code> strict mode / <code>serde</code> + validation). Never trust the type system — TypeScript types are erased at runtime.</span>
+<span class="ln">16</span><span class="c-bullet">- Validate <strong>shape, then semantics</strong>: type checks first, then range/format/business rules. Reject early with a clear error.</span>
+<span class="ln">17</span><span class="c-bullet">- <strong>Never interpolate untrusted data into SQL, shell commands, or HTML</strong> without escaping/parameterization. Parameterized queries, <code>shlex</code>/arg arrays, and a templating engine with auto-escaping, respectively — no exceptions.</span>
+<span class="ln">18</span>
+<span class="ln">19</span><span class="c-heading">### Secrets &amp; credentials</span>
+<span class="ln">20</span><span class="c-bullet">- No secrets in code, config files, or env vars committed to git — ever. <code>.env</code> is gitignored; secrets live in a vault / secret manager / CI secrets store.</span>
+<span class="ln">21</span><span class="c-bullet">- Never log secrets, tokens, passwords, or PII. Redact at the logging boundary.</span>
+<span class="ln">22</span><span class="c-bullet">- Rotate anything exposed accidentally, immediately. Treat a leaked key as compromised, not "probably fine".</span></code></pre>
+          </div>
+          <div class="editor-caption" aria-hidden="true">
+            <span class="editor-caption-glow"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST STRIP ============ -->
+    <section class="trust" aria-label="Pack contents at a glance">
+      <div class="container">
+        <ul class="trust-list reveal">
+          <li><strong>24</strong> rules files</li>
+          <li><strong>7</strong> categories</li>
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Next.js</li>
+          <li>Python</li>
+          <li>Go</li>
+          <li>Node</li>
+          <li>Postgres</li>
+          <li>CI/CD</li>
+          <li>MCP</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WHAT'S INSIDE ============ -->
+    <section class="section" id="inside">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What's inside</p>
+          <h2>Seven categories. Every discipline your codebase is missing.</h2>
+          <p class="section-sub">
+            Each <code>.mdc</code> file is a single, focused standard your agent reads natively —
+            the same rules staff engineers enforce in review, encoded so agents actually follow them.
+          </p>
+        </div>
+
+        <div class="cat-grid">
+          <article class="cat-card reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>General</h3>
+              <span class="cat-count">7 files</span>
+            </div>
+            <ul class="cat-points">
+              <li>Tests that prove behavior, not coverage</li>
+              <li>Threat-model every boundary crossing</li>
+              <li>Git history you can bisect</li>
+            </ul>
+          </article>
+
+          <article class="cat-card reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9l2 2-2 2M12 13h4"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>Frontend</h3>
+              <span class="cat-count">6 files</span>
+            </div>
+            <ul class="cat-points">
+              <li>Strict typing, zero <code>any</code></li>
+              <li>Server components, controlled state</li>
+              <li>WCAG AA as the floor</li>
+            </ul>
+          </article>
+
+          <article class="cat-card reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>Backend</h3>
+              <span class="cat-count">5 files</span>
+            </div>
+            <ul class="cat-points">
+              <li>Typed, modern, parse-don't-validate</li>
+              <li>RFC 7807 errors, cursor pagination</li>
+              <li>Migrations, indexes, no N+1</li>
+            </ul>
+          </article>
+
+          <article class="cat-card reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>Testing</h3>
+              <span class="cat-count">1 file</span>
+            </div>
+            <ul class="cat-points">
+              <li>E2E journeys, not implementation</li>
+              <li>Regression tests on every bugfix</li>
+              <li>Deterministic, seconds-fast suites</li>
+            </ul>
+          </article>
+
+          <article class="cat-card reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20z"/><path d="M2 12h20"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>AI Agents</h3>
+              <span class="cat-count">3 files</span>
+            </div>
+            <ul class="cat-points">
+              <li>Prompt engineering that gets what you ask for</li>
+              <li>Plan &rarr; implement &rarr; verify</li>
+              <li>MCP tools that don't surprise</li>
+            </ul>
+          </article>
+
+          <article class="cat-card reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>DevOps</h3>
+              <span class="cat-count">1 file</span>
+            </div>
+            <ul class="cat-points">
+              <li>Fast feedback, deterministic builds</li>
+              <li>Locked deps, audit gates in CI</li>
+              <li>Deployments you can roll back</li>
+            </ul>
+          </article>
+
+          <article class="cat-card cat-card-feature reveal">
+            <div class="cat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <div class="cat-head">
+              <h3>Database</h3>
+              <span class="cat-count">1 file</span>
+            </div>
+            <ul class="cat-points">
+              <li><code>EXPLAIN ANALYZE</code> or it didn't happen</li>
+              <li>Indexes chosen by query plan, not habit</li>
+              <li>No N+1, no unbounded scans</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY IT WORKS ============ -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why it works</p>
+          <h2>Agents follow explicit rules better than implicit hints.</h2>
+          <p class="section-sub">
+            A single <code>.mdc</code> file that says <em>"validate at the trust boundary with
+            Zod — never trust the type system"</em> changes behavior. A vague system prompt does not.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Agents follow explicit rules</h3>
+            <p>
+              AI agents follow explicit rules better than implicit hints. AgentForge gives
+              your agent the specific rules senior engineers enforce in review — so the code
+              it writes needs fewer reviews.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/><path d="M7 4l-3 4h16L17 4"/></svg>
+            </div>
+            <h3>Senior standards, machine-readable</h3>
+            <p>
+              Every file is plain Markdown with YAML frontmatter — description, globs,
+              <code>alwaysApply</code>. Your agent reads them natively: no plugin, no
+              new tooling, no prompt engineering required.
+            </p>
+          </article>
+
+          <article class="why-card reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            </div>
+            <h3>Zero-config install</h3>
+            <p>
+              Copy the <code>rules/</code> folder into your project and run
+              <code>install.sh</code>. Cursor reads <code>.cursor/rules</code>, Claude Code
+              imports <code>AGENTS.md</code>. Nothing else to configure.
+            </p>
+          </article>
+        </div>
+
+        <figure class="pull-quote reveal">
+          <blockquote>
+            "AI coding agents produce confident, fluent, <em>wrong</em> code. The failure is
+            rarely the model — it's the absence of engineering discipline."
+          </blockquote>
+          <figcaption>— <span class="mono">AGENTS.md</span>, the AgentForge master contract</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ SAMPLE RULES ============ -->
+    <section class="section" id="sample">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Preview the rules</p>
+          <h2>See exactly what your agent will be held to.</h2>
+          <p class="section-sub">
+            Real excerpts from the pack. This is the actual content of the files you buy —
+            not marketing, not summaries.
+          </p>
+        </div>
+
+        <div class="tabs reveal" data-tabs="rules">
+          <div class="tablist" role="tablist" aria-label="Sample rule files">
+            <button class="tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="true" data-tab="security">
+              <span class="tab-file">security.mdc</span>
+              <span class="tab-desc">General</span>
+            </button>
+            <button class="tab" role="tab" id="tab-testing" aria-controls="panel-testing" aria-selected="false" data-tab="testing" tabindex="-1">
+              <span class="tab-file">testing.mdc</span>
+              <span class="tab-desc">General</span>
+            </button>
+          </div>
+
+          <div class="tabpanel is-active" role="tabpanel" id="panel-security" aria-labelledby="tab-security" data-panel="security">
+            <div class="code-card">
+              <div class="code-card-bar">
+                <span class="code-card-title">rules/general/security.mdc</span>
+                <span class="code-card-tag">Anti-Patterns</span>
+              </div>
+              <pre class="code-card-body"><code><span class="c-heading">## Anti-Patterns</span>
+<span class="c-bullet">- <code>SELECT * FROM t WHERE id = '${userInput}'</code> — the canonical sin; there is no legitimate string-built SQL.</span>
+<span class="c-bullet">- Returning stack traces or internal error details to clients — leaks structure; log server-side, return a generic message.</span>
+<span class="c-bullet">- <code>eval()</code>, <code>exec()</code> on constructed strings, <code>pickle.loads</code> on untrusted input, regex DoS patterns (nested quantifiers) on user input.</span>
+<span class="c-bullet">- CORS configured as <code>*</code> with credentials, or reflecting arbitrary origins.</span>
+<span class="c-bullet">- Checking "is admin" by comparing a client-supplied field or a header.</span>
+<span class="c-bullet">- Silent security decisions: "it's just internal" is not a threat model. If the surface is reachable, it gets the same rigor.</span></code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-testing" aria-labelledby="tab-testing" data-panel="testing" hidden>
+            <div class="code-card">
+              <div class="code-card-bar">
+                <span class="code-card-title">rules/general/testing.mdc</span>
+                <span class="code-card-tag">What to test</span>
+              </div>
+              <pre class="code-card-body"><code><span class="c-heading">### What to test</span>
+<span class="c-bullet">- Test <strong>behavior through public interfaces</strong>: functions, API endpoints, components via user-visible props. Never test private helpers through their internal shape.</span>
+<span class="c-bullet">- Every bugfix ships with a <strong>regression test</strong> that fails on the old code and passes on the fix. If you cannot write one, you have not understood the bug.</span>
+<span class="c-bullet">- Test <strong>boundary conditions</strong>: empty inputs, max-size inputs, missing fields, duplicate keys, concurrent access, and every branch of a discriminated union / match / switch.</span>
+<span class="c-bullet">- Test <strong>failure paths</strong>: what happens when a dependency throws, a network call times out, a disk is full. The error path is where production bugs live.</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="tabs-note reveal">
+          That's 2 of 24. The rest cover React, Next.js, Python, Go, Node, Postgres, CI/CD, MCP, and more —
+          each as specific as these.
+          <a class="inline-link" href="#pricing">Buy the full pack — $29</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section section-alt" id="pricing">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2>One payment. Every project you'll ever build.</h2>
+          <p class="section-sub">
+            Use the pack in any number of your own projects — commercial or personal — forever.
+          </p>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-glow" aria-hidden="true"></div>
+          <div class="price-top">
+            <p class="price-name">AgentForge <span class="price-version">v1.0.0</span></p>
+            <div class="price-amount">
+              <span class="price-currency">$</span><span class="price-number">29</span>
+              <span class="price-period">one-time</span>
+            </div>
+          </div>
+
+          <ul class="price-includes">
+            <li>
+              <svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              All 24 rule files across 7 categories
+            </li>
+            <li>
+              <svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <code>AGENTS.md</code> — the master discipline contract
+            </li>
+            <li>
+              <svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <code>install.sh</code> — one-command setup
+            </li>
+            <li>
+              <svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <code>workflows/</code> + <code>templates/</code> — feature, bugfix, and review procedures
+            </li>
+            <li>
+              <svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Free updates for all v1.x releases
+            </li>
+          </ul>
+
+          <a class="btn btn-primary btn-lg" href="https://agentforge.gumroad.com/l/agentforge" rel="noopener" target="_blank">
+            Buy on Gumroad — $29
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="price-secure">Secure checkout via Gumroad &middot; Instant download</p>
+
+          <div class="price-license">
+            <strong>License</strong>
+            <p>
+              Purchasing a copy grants a perpetual, non-exclusive license to use these rules in
+              any number of your own projects — commercial or personal. You may not resell,
+              redistribute, or republish the pack itself.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Install</p>
+          <h2>Live in under a minute.</h2>
+          <p class="section-sub">
+            No config files to edit. No new tooling. Copy, run, done.
+          </p>
+        </div>
+
+        <ol class="steps reveal">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Copy the rules folder</h3>
+            <p>Drop <code>rules/</code> into your project — <code>.cursor/rules/</code> for Cursor,
+            or reference the files from <code>AGENTS.md</code> for Claude Code.</p>
+            <pre class="step-code"><code><span class="c-prompt">$</span> cp -r rules/ .cursor/rules/</code></pre>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Run install.sh</h3>
+            <p>Wires everything up — master contract, workflows, templates — in one command.</p>
+            <pre class="step-code"><code><span class="c-prompt">$</span> ./install.sh</code></pre>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Your agent has discipline</h3>
+            <p>The first diff it writes gets held to the same standard a staff engineer would apply in review.</p>
+            <pre class="step-code"><code><span class="c-good">✓</span> 24 rules active &middot; 7 categories</code></pre>
+          </li>
+        </ol>
+
+        <div class="tabs install-tabs reveal" data-tabs="install">
+          <div class="tablist" role="tablist" aria-label="Install instructions by agent">
+            <button class="tab" role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="true" data-tab="cursor">
+              <span class="tab-file">Cursor</span>
+            </button>
+            <button class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" data-tab="claude" tabindex="-1">
+              <span class="tab-file">Claude Code</span>
+            </button>
+          </div>
+
+          <div class="tabpanel is-active" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" data-panel="cursor">
+            <ol class="install-list">
+              <li>Copy the <code>rules/</code> directory into your project as <code>.cursor/rules/</code>.</li>
+              <li>Optionally copy <code>AGENTS.md</code> to the project root.</li>
+            </ol>
+            <pre class="install-code"><code><span class="c-prompt">$</span> cp -r rules/ .cursor/rules/
+<span class="c-prompt">$</span> cp AGENTS.md ./   <span class="c-comment"># optional</span></code></pre>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" data-panel="claude" hidden>
+            <ol class="install-list">
+              <li>Copy <code>AGENTS.md</code> to the project root (or <code>CLAUDE.md</code> for the old filename).</li>
+              <li>Reference the specific <code>rules/**/*.mdc</code> files you need via <code>@import</code> or the rules loader.</li>
+            </ol>
+            <pre class="install-code"><code><span class="c-prompt">$</span> cp AGENTS.md ./AGENTS.md
+<span class="c-comment"># reference rules via @import or the rules loader</span></code></pre>
+          </div>
+        </div>
+
+        <p class="tabs-note reveal">
+          Any agent that reads rules files works — Windsurf, GitHub Copilot, or plain CI linting.
+          Rules are plain Markdown with YAML frontmatter; point your agent at the folder, or paste
+          the content into your prompt or spec.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-alt" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, answered.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>Is this just prompts?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>
+                No. AgentForge is machine-readable rule files: plain Markdown with YAML
+                frontmatter — <code>description</code>, <code>globs</code>,
+                <code>alwaysApply</code> — that Cursor and Claude Code load natively and apply
+                per-file. A prompt is a suggestion; a rule file is a standard your agent checks
+                against on every change.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which agents does it work with?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Cursor, Claude Code, Windsurf, and GitHub Copilot out of the box — and any
+                other agent that reads rules files. Because the rules are plain Markdown with
+                YAML frontmatter, you can also point a CI linter at them or paste the content
+                into any prompt or spec.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I use it in commercial projects?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Yes. Your purchase grants a perpetual, non-exclusive license to use the rules
+                in any number of your own projects, commercial or personal. The one thing you
+                can't do is resell, redistribute, or republish the pack itself. Full terms in
+                <code>LICENSE</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do I get updates?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Yes — all v1.x updates are free. Rules are added (minor versions) and tightened
+                (patches) without breaking changes; only format or scope changes would bump the
+                major version. See <code>CHANGELOG.md</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What's the refund policy?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Gumroad's standard 60-day refund window applies. If the pack isn't what you
+                expected, request a refund through Gumroad and it's handled — no questions,
+                no hoops.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section final-cta" id="buy">
+      <div class="container container-narrow">
+        <div class="final-card reveal">
+          <h2>Your AI is already writing code.<br><span class="grad-text">Make sure it's code you'd merge.</span></h2>
+          <p>24 rules. 7 categories. One-time $29. The discipline is the product.</p>
+          <a class="btn btn-primary btn-lg" href="https://agentforge.gumroad.com/l/agentforge" rel="noopener" target="_blank">
+            Buy AgentForge — $29
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="price-secure">One-time payment &middot; Perpetual license &middot; Free v1.x updates</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+          <path d="M10 8l-5 8 5 8M22 8l5 8-5 8M19 8l-6 16" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="brand-name">Agent<span class="brand-accent">Forge</span></span>
+        <span class="footer-version">v1.0.0</span>
+      </div>
+      <p class="footer-tagline">Built for developers who hold their AI to a standard.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/agentforge-rules" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hello@agentforge.dev">Email</a>
+        <a href="#pricing">Buy</a>
+      </nav>
+      <p class="footer-legal">&copy; 2026 AgentForge. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
