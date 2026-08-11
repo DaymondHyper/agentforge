@@ -460,6 +460,22 @@ code {
   letter-spacing: 0.01em;
 }
 
+.launch-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-glow);
+  border-radius: 999px;
+}
+
+.launch-badge strong {
+  color: #fff;
+  font-weight: 700;
+}
+
 /* ---- Editor card ---- */
 .editor-wrap {
   position: relative;
